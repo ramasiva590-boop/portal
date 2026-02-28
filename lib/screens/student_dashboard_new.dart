@@ -34,9 +34,17 @@ class _StudentDashboardState extends State<StudentDashboard> {
   Future<void> _loadStudentData() async {
     final auth = AuthService();
     await auth.updateCurrentUser();
+    final data = auth.currentUserData;
+    // ignore: avoid_print
+    print('StudentDashboardNew: _loadStudentData returned $data');
+    if (data == null) {
+      // debugging information
+      // ignore: avoid_print
+      print('StudentDashboardNew: currentUserData is null');
+    }
     setState(() {
-      _studentData = auth.currentUserData;
-      _studentName = auth.currentUserData?['name'] ?? 'Student';
+      _studentData = data;
+      _studentName = data?['name'] ?? 'Student';
     });
   }
 
@@ -56,6 +64,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
   }
 
   void _onSectionSelected(String section) {
+    // ignore: avoid_print
+    print('StudentDashboardNew: section selected $section');
     setState(() {
       _selectedSection = section;
     });
@@ -64,6 +74,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
   Widget _buildSelectedSection() {
     switch (_selectedSection) {
       case 'profile':
+        if (_studentData == null) {
+          return const Center(child: Text('No profile information available.'));
+        }
         return ProfileSection(studentData: _studentData, onRefresh: _loadStudentData);
       case 'attendance':
         return AttendanceSection(studentId: AuthService().currentUserId!);
@@ -82,6 +95,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    // determine layout based on width
+    final isSmall = MediaQuery.of(context).size.width < 800;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -94,9 +109,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
             ],
           ),
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
+        child: Column(
+          children: [
             // Header
             Container(
               width: double.infinity,
@@ -236,72 +250,109 @@ class _StudentDashboardState extends State<StudentDashboard> {
               ),
             ),
             
-            // Main Content
-            Expanded(
-              child: Row(
-                children: [
-                  // Side Navigation
-                  Container(
-                    width: 250,
-                    margin: const EdgeInsets.all(20),
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.95),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          'STUDENT MENU',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black87,
-                            letterSpacing: 1,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 20),
-                        
-                        // Menu Items
-                        _buildMenuItem('Profile', 'profile', Icons.person),
-                        _buildMenuItem('Attendance', 'attendance', Icons.event_available),
-                        _buildMenuItem('Marks', 'marks', Icons.grade),
-                        _buildMenuItem('Remarks', 'remarks', Icons.comment),
-                        _buildMenuItem('Certificates', 'certificates', Icons.card_membership),
-                        _buildMenuItem('Job Opportunities', 'jobs', Icons.work),
-                      ],
-                    ),
-                  ),
-                  
-                  // Content Area
-                  Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.all(20),
-                      padding: const EdgeInsets.all(30),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.95),
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: _buildSelectedSection(),
-                    ),
-                  ),
-                ],
+            // optional dropdown for small screens
+            if (isSmall)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                child: _buildMenuDropdown(),
               ),
+
+            // Main Content - restructure so layout works inside a Column (no scrolling parent)
+            Expanded(
+              child: isSmall
+                  ? Column(
+                      children: [
+                        // for small layout we already display dropdown above
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(30),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.95),
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.1),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: SingleChildScrollView(
+                              child: _buildSelectedSection(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        // Side Navigation
+                        Container(
+                          width: 250,
+                          margin: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.95),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                              Text(
+                                'STUDENT MENU',
+                                style: GoogleFonts.inter(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black87,
+                                  letterSpacing: 1,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 20),
+                              
+                              // Menu Items
+                              _buildMenuItem('Profile', 'profile', Icons.person),
+                              _buildMenuItem('Attendance', 'attendance', Icons.event_available),
+                              _buildMenuItem('Marks', 'marks', Icons.grade),
+                              _buildMenuItem('Remarks', 'remarks', Icons.comment),
+                              _buildMenuItem('Certificates', 'certificates', Icons.card_membership),
+                              _buildMenuItem('Job Opportunities', 'jobs', Icons.work),
+                            ],
+                          ),
+                          ),
+                        ),
+                        
+                        // Content Area
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(30),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.95),
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.1),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: SingleChildScrollView(
+                              child: _buildSelectedSection(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
             ),
           ],
         ),
@@ -343,6 +394,57 @@ class _StudentDashboardState extends State<StudentDashboard> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+
+  // dropdown builder for small screens
+  Widget _buildMenuDropdown() {
+    final items = [
+      {'title': 'Profile', 'id': 'profile', 'icon': Icons.person},
+      {'title': 'Attendance', 'id': 'attendance', 'icon': Icons.event_available},
+      {'title': 'Marks', 'id': 'marks', 'icon': Icons.grade},
+      {'title': 'Remarks', 'id': 'remarks', 'icon': Icons.comment},
+      {'title': 'Certificates', 'id': 'certificates', 'icon': Icons.card_membership},
+      {'title': 'Job Opportunities', 'id': 'jobs', 'icon': Icons.work},
+    ];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: DropdownButton<String>(
+        value: _selectedSection,
+        isExpanded: true,
+        underline: const SizedBox(),
+        icon: const Icon(Icons.menu, color: Color(0xFF667eea)),
+        items: items.map((m) {
+          return DropdownMenuItem<String>(
+            value: m['id'] as String,
+            child: Row(
+              children: [
+                Icon(m['icon'] as IconData, size: 18, color: const Color(0xFF667eea)),
+                const SizedBox(width: 8),
+                Text(m['title'] as String),
+              ],
+            ),
+          );
+        }).toList(),
+        onChanged: (id) {
+          // ignore: avoid_print
+          print('StudentDashboardNew: dropdown changed to $id');
+          if (id != null) _onSectionSelected(id);
+        },
       ),
     );
   }
