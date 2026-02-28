@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Automation Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="main-header">
+        <div class="banner">
+            <img src="header.jpg" alt="College Banner" class="banner-img">
+        </div>
+        <div class="sub-header">
+            COLLEGE CODE: KT | COUNSELING CODE: PSCV [ EAMCET, ECET, ICET ]
+        </div>
+    </div>
+
+    <div class="login-container">
+        
+        <div class="login-card employee">
+            <div id="logo-container">
+                <img src="teacher-logo.png" alt="Teacher Login" id="login-trigger-employee">
+            </div>
+
+            <div id="login-card-employee" class="hidden">
+                <h3>Lecturer Portal</h3>
+                <form action="employee-login.html" onsubmit="return validateEmployeeLogin()">
+                    <div class="form">
+                        <div class="input-group">
+                            <label for="emp-username">Username</label>
+                            <input type="text" id="emp-username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-password">Password</label>
+                            <input type="password" id="emp-password" placeholder="Enter your password" required>
+                        </div>
+                    </div>  
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="login-card student">
+            <div id="logo-container">
+                <img src="student-logo.png" alt="Student Login" id="login-trigger-student">
+            </div>
+
+            <div id="login-card-student" class="hidden">
+                <h3>Student Portal</h3>
+                <form action="student-login.html" onsubmit="return validateStudentLogin()">
+                    <div class="form">
+                        <div class="input-group">
+                            <label for="stu-username">Username</label>
+                            <input type="text" id="stu-username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="stu-password">Password</label>
+                            <input type="password" id="stu-password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

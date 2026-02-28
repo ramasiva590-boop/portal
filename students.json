@@ -1,0 +1,213 @@
+[
+  {
+    "username": "lanke",
+    "password": "lanke123",
+    "profile": {
+      "admissionNo": "23KT1A0596",
+      "rollNo": "23KT1A0596",
+      "name": "LANKE DURGA VENKATA KRISHNA VARMA",
+      "course": "B.Tech",
+      "semester": "VI Semester",
+      "branch": "CSE",
+      "dob": "15/10/2005",
+      "gender": "Male",
+      "religion": "Hindu",
+      "nationality": "Indian",
+      "eamcetRank": "96",
+      "photo": "student_photo.jpg",
+      "education": {
+        "ssc": {
+          "hallTicket": "2115120318",
+          "board": "",
+          "yearOfPass": "",
+          "institute": "",
+          "maxMarks": "",
+          "obtained": ""
+        },
+        "inter": {
+          "hallTicket": "",
+          "board": "",
+          "yearOfPass": "",
+          "institute": "",
+          "maxMarks": "",
+          "obtained": ""
+        }
+      },
+      "parents": {
+        "fatherName": "LANKE SURENDRA",
+        "fatherOccupation": "",
+        "motherName": "LANKE GOWRI",
+        "motherOccupation": ""
+      },
+      "attendance": [
+        {"subject": "CD", "held": 30, "attend": 14, "percentage": 46.67},
+        {"subject": "CC", "held": 25, "attend": 14, "percentage": 56.00},
+        {"subject": "CNS", "held": 24, "attend": 14, "percentage": 58.33},
+        {"subject": "ML", "held": 22, "attend": 13, "percentage": 59.09},
+        {"subject": "SPM", "held": 14, "attend": 9, "percentage": 64.29},
+        {"subject": "LDIC", "held": 40, "attend": 29, "percentage": 72.50},
+        {"subject": "CCLAB", "held": 20, "attend": 11, "percentage": 55.00},
+        {"subject": "CNSLAB", "held": 16, "attend": 10, "percentage": 62.50},
+        {"subject": "SS", "held": 11, "attend": 3, "percentage": 27.27},
+        {"subject": "APT", "held": 4, "attend": 4, "percentage": 100.00},
+        {"subject": "CRTTECH", "held": 12, "attend": 6, "percentage": 50.00}
+      ],
+      "internalMarks": {
+        "unit1": {"CD": "-", "CC": "-", "CNS": "-", "ML": "6/10", "SPM": "-", "LDIC": "-", "total": "6/10"},
+        "unit2": {"CD": "-", "CC": "-", "CNS": "-", "ML": "8/10", "SPM": "-", "LDIC": "-", "total": "8/10"},
+        "assignment1": {"CD": "-", "CC": "-", "CNS": "-", "ML": "5/5", "SPM": "-", "LDIC": "-", "total": "5/5"},
+        "total": {"CD": "-", "CC": "-", "CNS": "-", "ML": "33/45", "SPM": "-", "LDIC": "-", "total": "33/45"}
+      },
+      "semesters": {
+        "1": {
+          "subjects": ["CE", "IP", "CHEM", "BCME", "LAC", "CHEMLAB", "EW", "CELAB", "CPLAB", "HWYS"],
+          "grades": ["B", "C", "B", "C", "S", "A", "A", "S", "S", "S"],
+          "credits": [2.0, 3.0, 3.0, 3.0, 3.0, 1.0, 1.5, 1.0, 1.5, 0.5],
+          "sgpa": 8.44,
+          "totalCredits": "19.5/19.5"
+        },
+        "2": {
+          "subjects": ["BEEE", "DEVC", "EP", "EG", "NSS", "DS", "EEEW", "EPL", "ITW", "DSL"],
+          "grades": ["D", "D", "A", "D", "S", "C", "A", "A", "A", "A"],
+          "credits": [3.0, 3.0, 3.0, 3.0, 0.5, 3.0, 1.5, 1.0, 1.0, 1.5],
+          "sgpa": 7.41,
+          "totalCredits": "20.5/20.5"
+        },
+        "3": {
+          "subjects": ["UHV", "DMGT", "DLCO", "ADS", "OOPJ", "ADSLAB", "OOPJLAB", "PP", "ES"],
+          "grades": ["E", "A", "E", "B", "B", "A", "A", "A", "CO"],
+          "credits": [3.0, 3.0, 3.0, 3.0, 3.0, 1.5, 1.5, 2.0, 0.0],
+          "sgpa": 7.50,
+          "totalCredits": "20/20"
+        },
+        "4": {
+          "subjects": ["MEFA", "PS", "OS", "DBMS", "SE", "OSLAB", "DBMSLAB", "FSD-1", "DTI"],
+          "grades": ["D", "A", "C", "C", "D", "S", "A", "S", "S"],
+          "credits": [2.0, 3.0, 3.0, 3.0, 3.0, 1.5, 1.5, 2.0, 2.0],
+          "sgpa": 7.98,
+          "totalCredits": "21/21"
+        },
+        "5": {
+          "subjects": ["RES", "MOOCS", "DWDM", "CN", "FLAT", "DMLAB", "CNLAB", "FSD-2", "UIDLAB", "CSP"],
+          "grades": ["F", "C", "D", "D", "F", "S", "A", "S", "B", "S"],
+          "credits": ["-", 3.0, 3.0, 3.0, "-", 1.5, 1.5, 2.0, 1.0, 2.0],
+          "sgpa": 5.80,
+          "totalCredits": "17/23"
+        }
+      },
+      "cgpa": 7.38,
+      "totalCredits": "98/104",
+      "percentage": "66.30%",
+      "backlogs": [
+        {"semester": "V Semester", "subjects": ["RES", "FLAT"], "count": 2}
+      ],
+      "supplementary": [
+        {"slNo": 1, "subject": "FLAT", "result": "F"},
+        {"slNo": 2, "subject": "RES", "result": "F"}
+      ]
+    }
+  },
+  {
+    "username": "student",
+    "password": "student123",
+    "profile": {
+      "admissionNo": "23KT1A0501",
+      "rollNo": "23KT1A0501",
+      "name": "JOHN DOE",
+      "course": "B.Tech",
+      "semester": "VI Semester",
+      "branch": "CSE",
+      "dob": "20/05/2004",
+      "gender": "Male",
+      "religion": "Christian",
+      "nationality": "Indian",
+      "eamcetRank": "150",
+      "photo": "student_photo2.jpg",
+      "education": {
+        "ssc": {
+          "hallTicket": "2115120320",
+          "board": "CBSE",
+          "yearOfPass": "2020",
+          "institute": "ABC School",
+          "maxMarks": "500",
+          "obtained": "450"
+        },
+        "inter": {
+          "hallTicket": "2115120321",
+          "board": "CBSE",
+          "yearOfPass": "2022",
+          "institute": "XYZ College",
+          "maxMarks": "600",
+          "obtained": "520"
+        }
+      },
+      "parents": {
+        "fatherName": "ROBERT DOE",
+        "fatherOccupation": "Engineer",
+        "motherName": "MARY DOE",
+        "motherOccupation": "Teacher"
+      },
+      "attendance": [
+        {"subject": "CD", "held": 30, "attend": 25, "percentage": 83.33},
+        {"subject": "CC", "held": 25, "attend": 20, "percentage": 80.00},
+        {"subject": "CNS", "held": 24, "attend": 22, "percentage": 91.67},
+        {"subject": "ML", "held": 22, "attend": 18, "percentage": 81.82},
+        {"subject": "SPM", "held": 14, "attend": 12, "percentage": 85.71},
+        {"subject": "LDIC", "held": 40, "attend": 35, "percentage": 87.50},
+        {"subject": "CCLAB", "held": 20, "attend": 18, "percentage": 90.00},
+        {"subject": "CNSLAB", "held": 16, "attend": 14, "percentage": 87.50},
+        {"subject": "SS", "held": 11, "attend": 9, "percentage": 81.82},
+        {"subject": "APT", "held": 4, "attend": 4, "percentage": 100.00},
+        {"subject": "CRTTECH", "held": 12, "attend": 10, "percentage": 83.33}
+      ],
+      "internalMarks": {
+        "unit1": {"CD": "8/10", "CC": "7/10", "CNS": "9/10", "ML": "8/10", "SPM": "6/10", "LDIC": "7/10", "total": "45/60"},
+        "unit2": {"CD": "9/10", "CC": "8/10", "CNS": "8/10", "ML": "9/10", "SPM": "7/10", "LDIC": "8/10", "total": "49/60"},
+        "assignment1": {"CD": "5/5", "CC": "5/5", "CNS": "5/5", "ML": "5/5", "SPM": "5/5", "LDIC": "5/5", "total": "30/30"},
+        "total": {"CD": "22/25", "CC": "20/25", "CNS": "22/25", "ML": "22/25", "SPM": "18/25", "LDIC": "20/25", "total": "124/150"}
+      },
+      "semesters": {
+        "1": {
+          "subjects": ["CE", "IP", "CHEM", "BCME", "LAC", "CHEMLAB", "EW", "CELAB", "CPLAB", "HWYS"],
+          "grades": ["A", "B", "A", "B", "S", "A", "A", "S", "S", "S"],
+          "credits": [2.0, 3.0, 3.0, 3.0, 3.0, 1.0, 1.5, 1.0, 1.5, 0.5],
+          "sgpa": 9.20,
+          "totalCredits": "19.5/19.5"
+        },
+        "2": {
+          "subjects": ["BEEE", "DEVC", "EP", "EG", "NSS", "DS", "EEEW", "EPL", "ITW", "DSL"],
+          "grades": ["B", "B", "A", "B", "S", "B", "A", "A", "A", "A"],
+          "credits": [3.0, 3.0, 3.0, 3.0, 0.5, 3.0, 1.5, 1.0, 1.0, 1.5],
+          "sgpa": 8.50,
+          "totalCredits": "20.5/20.5"
+        },
+        "3": {
+          "subjects": ["UHV", "DMGT", "DLCO", "ADS", "OOPJ", "ADSLAB", "OOPJLAB", "PP", "ES"],
+          "grades": ["A", "A", "B", "A", "A", "A", "A", "A", "CO"],
+          "credits": [3.0, 3.0, 3.0, 3.0, 3.0, 1.5, 1.5, 2.0, 0.0],
+          "sgpa": 8.80,
+          "totalCredits": "20/20"
+        },
+        "4": {
+          "subjects": ["MEFA", "PS", "OS", "DBMS", "SE", "OSLAB", "DBMSLAB", "FSD-1", "DTI"],
+          "grades": ["B", "A", "B", "B", "B", "S", "A", "S", "S"],
+          "credits": [2.0, 3.0, 3.0, 3.0, 3.0, 1.5, 1.5, 2.0, 2.0],
+          "sgpa": 8.40,
+          "totalCredits": "21/21"
+        },
+        "5": {
+          "subjects": ["RES", "MOOCS", "DWDM", "CN", "FLAT", "DMLAB", "CNLAB", "FSD-2", "UIDLAB", "CSP"],
+          "grades": ["B", "B", "B", "B", "B", "S", "A", "S", "A", "S"],
+          "credits": [3.0, 3.0, 3.0, 3.0, 3.0, 1.5, 1.5, 2.0, 1.0, 2.0],
+          "sgpa": 8.20,
+          "totalCredits": "23/23"
+        }
+      },
+      "cgpa": 8.62,
+      "totalCredits": "104/104",
+      "percentage": "82.50%",
+      "backlogs": [],
+      "supplementary": []
+    }
+  }
+]

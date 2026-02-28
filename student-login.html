@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 219, 98, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .college-info {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .college-info img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .user-bar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .user-bar span {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .user-bar a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+        }
+        
+        .user-bar a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .nav-header{
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav{
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: fit-content;
+        }
+        
+        nav ul li {
+            margin-bottom: 8px;
+            border-radius: 12px;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        nav ul li:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        button{
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+        }
+        
+        main {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .profile-title{
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        
+        .info-item {
+            cursor: pointer;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: 600;
+            user-select: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .info-item::before {
+            content: '▶';
+            transition: transform 0.3s ease;
+        }
+        
+        .info-item.active::before {
+            transform: rotate(90deg);
+        }
+        
+        .section-content {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        td, th {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .label {
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.1);
+            color: #333;
+        }
+        
+        .value {
+            background: white;
+            color: #555;
+        }
+        
+        .red-star {
+            color: #ff4757;
+            font-weight: bold;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        .section-header {
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .photo-box {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .photo-box img {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #667eea;
+        }
+        
+        .total-row {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            font-weight: 700;
+        }
+        
+        .grade-f {
+            color: #ff4757;
+            font-weight: bold;
+        }
+        
+        .footer-summary {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-print {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-export {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            nav {
+                width: 100%;
+                order: 2;
+            }
+            
+            main {
+                order: 1;
+            }
+            
+            .user-bar {
+                padding: 10px 15px;
+            }
+            
+            .user-bar span {
+                font-size: 14px;
+            }
+            
+            .profile-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="college-info">
+        <img src="header.jpg" alt="College Banner" class="banner-img">
+    </div>
+</header>
+
+<div class="user-bar">
+    <span>LANKE DURGA VENKATA KRISHNA VARMA</span>
+    <div>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <nav>
+        <div class="nav-header">MENU</div>
+        <ul>
+            <button><li><a onclick="toggleSection('student-profile')">Profile</a></li></button>
+            <button><li><a onclick="toggleSection('academic-register-section')">Academic Register</a></li></button>
+            <button><li><a onclick="toggleSection('academic-calendar-section')">Academic Calendar</a></li></button>
+            <button><li><a onclick="toggleSection('assignments-report-section')">Assignments Report</a></li></button>
+            <button><li><a onclick="toggleSection('attendance-section')">Attendance</a></li></button>
+            <button><li><a onclick="toggleSection('backlogs-section')">Backlogs</a></li></button>
+            <button><li><a onclick="toggleSection('exam-schedule-section')">Exam Schedule</a></li></button>
+            <button><li><a onclick="toggleSection('marks-section')">Marks</a></li></button>
+            <button><li><a onclick="toggleSection('results-section')">Results</a></li></button>
+        </ul>
+    </nav>
+
+    <main id="profile-section">
+        <div class="profile-title" id="student-profile">STUDENT PROFILE</div>
+        
+        <div class="info-item" onclick="toggleSection('biodata')">▶ BIO-DATA</div>
+        <div id="biodata" class="section-content" style="display: none;">
+            <div class="section-header" style="font-size: 12px; background-color: #ddd;">Personal Details</div>
+            <table>
+                <tr>
+                    <td class="label">Admission No</td><td class="value">23KT1A0596</td>
+                    <td class="label">Roll No</td><td class="value">23KT1A0596</td>
+                    <td rowspan="5" class="photo-box">
+                        <img src="student_photo.jpg" alt="Student Photo" style="width:100%; height:auto;">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Name</td><td class="value" colspan="3">LANKE DURGA VENKATA KRISHNA VARMA</td>
+                </tr>
+                <tr>
+                    <td class="label">Course</td><td class="value">B.Tech</td>
+                    <td class="label">Semester</td><td class="value">VI Semester</td>
+                </tr>
+                <tr>
+                    <td class="label">Branch</td><td class="value">CSE</td>
+                    <td class="label">DOB</td><td class="value">15/10/2005</td>
+                </tr>
+                <tr>
+                    <td class="label">Gender</td><td class="value">Male</td>
+                    <td class="label">Religion</td><td class="value">Hindu</td>
+                </tr>
+                <tr>
+                    <td class="label">Nationality</td><td class="value">Indian</td>
+                    <td class="label">EAMCET Rank</td><td class="value">96</td>
+                </tr>
+            </table>
+        <table>
+            <tr>
+                <td class="label">Admission No</td><td class="value">23KT1A0596</td>
+                <td class="label">Roll No</td><td class="value">23KT1A0596</td>
+                <td rowspan="5" class="photo-box">
+                    <img src="student_photo.jpg" alt="Student Photo" style="width:100%; height:auto;">
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Name</td><td class="value" colspan="3">LANKE DURGA VENKATA KRISHNA VARMA</td>
+            </tr>
+            <tr>
+                <td class="label">Course</td><td class="value">B.Tech</td>
+                <td class="label">Semester</td><td class="value">VI Semester</td>
+            </tr>
+            <tr>
+                <td class="label">Branch</td><td class="value">CSE</td>
+                <td class="label">DOB</td><td class="value">15/10/2005</td>
+            </tr>
+            <tr>
+                <td class="label">Gender</td><td class="value">Male</td>
+                <td class="label">Religion</td><td class="value">Hindu</td>
+            </tr>
+            <tr>
+                <td class="label">Nationality</td><td class="value">Indian</td>
+                <td class="label">EAMCET Rank</td><td class="value">96</td>
+            </tr>
+        </table>
+
+        <div class="section-header" style="font-size: 12px; background-color: #ddd;">Education Details</div>
+        <table>
+            <tr style="background-color: #f2f2f2; font-weight: bold; text-align: center;">
+                <td>Qualification</td>
+                <td>Board</td>
+                <td>H.T.No</td>
+                <td>Year of Pass</td>
+                <td>Institute</td>
+                <td>Max Marks</td>
+                <td>Obtained</td>
+            </tr>
+            <tr>
+                <td>S.S.C</td>
+                <td></td>
+                <td>2115120318</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Inter</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+
+        <div class="section-header" style="font-size: 12px; background-color: #ddd;">Parent's Details</div>
+        <table>
+            <tr>
+                <td class="label">Father Name</td><td class="value">LANKE SURENDRA</td>
+                <td class="label">Occupation</td><td class="value"></td>
+            </tr>
+            <tr>
+                <td class="label">Mother Name</td><td class="value">LANKE GOWRI</td>
+                <td class="label">Occupation</td><td class="value"></td>
+            </tr>
+        </table>
+        </div>
+        <div class="info-item" onclick="toggleSection('performance-present')">▶ PERFORMANCE (Present)</div>
+        <div id="performance-present" class="section-content" style="display: none;">
+        
+    
+    <div class="sub-header">ATTENDANCE (Include other subjects)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Sl.No.</th>
+                <th>Subject</th>
+                <th>Held</th>
+                <th>Attend</th>
+                <th>%</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>CD</td><td>30</td><td>14</td><td>46.67</td></tr>
+            <tr><td>2</td><td>CC</td><td>25</td><td>14</td><td>56.00</td></tr>
+            <tr><td>3</td><td>CNS</td><td>24</td><td>14</td><td>58.33</td></tr>
+            <tr><td>4</td><td>ML</td><td>22</td><td>13</td><td>59.09</td></tr>
+            <tr><td>5</td><td>SPM</td><td>14</td><td>9</td><td>64.29</td></tr>
+            <tr><td>6</td><td>LDIC</td><td>40</td><td>29</td><td>72.50</td></tr>
+            <tr><td>7</td><td>CCLAB</td><td>20</td><td>11</td><td>55.00</td></tr>
+            <tr><td>8</td><td>CNSLAB</td><td>16</td><td>10</td><td>62.50</td></tr>
+            <tr><td>9</td><td>SS</td><td>11</td><td>3</td><td>27.27</td></tr>
+            <tr><td>15</td><td>APT</td><td>4</td><td>4</td><td>100.00</td></tr>
+            <tr><td>17</td><td>CRTTECH</td><td>12</td><td>6</td><td>50.00</td></tr>
+            <tr class="total-row">
+                <td colspan="2">TOTAL</td>
+                <td>218</td>
+                <td>127</td>
+                <td>58.26</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="section-title">INTERNAL MARKS</div>
+    <div class="sub-header">Internal-I</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>CD</th><th>CC</th><th>CNS</th><th>ML</th><th>SPM</th><th>LDIC</th><th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Unit-1</td><td>-</td><td>-</td><td>-</td><td>6/10</td><td>-</td><td>-</td><td>6/10</td></tr>
+            <tr><td>Unit-2</td><td>-</td><td>-</td><td>-</td><td>8/10</td><td>-</td><td>-</td><td>8/10</td></tr>
+            <tr><td>Assignment-1</td><td>-</td><td>-</td><td>-</td><td>5/5</td><td>-</td><td>-</td><td>5/5</td></tr>
+            <tr class="total-row">
+                <td>Internal-I total</td>
+                <td>-</td><td>-</td><td>-</td><td>33/45</td><td>-</td><td>-</td><td>33/45</td></tr>
+        </tbody>
+    </table>
+
+    <div class="section-title">ACHIEVEMENTS</div>
+    <div style="text-align: center; padding: 10px;">No achievements...</div>
+
+    <div class="section-title">PAPER PRESENTATIONS</div>
+    <div style="text-align: center; padding: 10px;">No paper presentations...</div>
+    </div>
+        <div class="info-item" onclick="toggleSection('performance-past')">▶ PERFORMANCE (Past)</div>
+        <div id="performance-past" class="section-content" style="display: none;">
+        <div class="external-marks-title">EXTERNAL MARKS</div>
+
+    <div class="semester-header">I Semester</div>
+    <table class="semester-table">
+        <tr>
+            <th class="label-cell"></th>
+            <th>CE</th><th>IP</th><th>CHEM</th><th>BCME</th><th>LAC</th><th>CHEMLAB</th><th>EW</th><th>CELAB</th><th>CPLAB</th><th>HWYS</th><th class="sgpa-cell">SGPA</th>
+        </tr>
+        <tr>
+            <td class="label-cell">Grade</td>
+            <td>B</td><td>C</td><td>B</td><td>C</td><td>S</td><td>A</td><td>A</td><td>S</td><td>S</td><td>S</td><td class="sgpa-cell">8.44</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Credits</td>
+            <td>2.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>1.0</td><td>1.5</td><td>1.0</td><td>1.5</td><td>0.5</td><td class="sgpa-cell">19.5/19.5</td>
+        </tr>
+    </table>
+
+    <div class="semester-header">II Semester</div>
+    <table class="semester-table">
+        <tr>
+            <th class="label-cell"></th>
+            <th>BEEE</th><th>DEVC</th><th>EP</th><th>EG</th><th>NSS</th><th>DS</th><th>EEEW</th><th>EPL</th><th>ITW</th><th>DSL</th><th class="sgpa-cell">SGPA</th>
+        </tr>
+        <tr>
+            <td class="label-cell">Grade</td>
+            <td>D</td><td>D</td><td>A</td><td>D</td><td>S</td><td>C</td><td>A</td><td>A</td><td>A</td><td>A</td><td class="sgpa-cell">7.41</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Credits</td>
+            <td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>0.5</td><td>3.0</td><td>1.5</td><td>1.0</td><td>1.0</td><td>1.5</td><td class="sgpa-cell">20.5/20.5</td>
+        </tr>
+    </table>
+
+    <div class="semester-header">III Semester</div>
+    <table class="semester-table">
+        <tr>
+            <th class="label-cell"></th>
+            <th>UHV</th><th>DMGT</th><th>DLCO</th><th>ADS</th><th>OOPJ</th><th>ADSLAB</th><th>OOPJLAB</th><th>PP</th><th>ES</th><th class="sgpa-cell">SGPA</th>
+        </tr>
+        <tr>
+            <td class="label-cell">Grade</td>
+            <td>E</td><td>A</td><td>E</td><td>B</td><td>B</td><td>A</td><td>A</td><td>A</td><td>CO</td><td class="sgpa-cell">7.50</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Credits</td>
+            <td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>1.5</td><td>1.5</td><td>2.0</td><td>0.0</td><td class="sgpa-cell">20/20</td>
+        </tr>
+    </table>
+
+    <div class="semester-header">IV Semester</div>
+    <table class="semester-table">
+        <tr>
+            <th class="label-cell"></th>
+            <th>MEFA</th><th>PS</th><th>OS</th><th>DBMS</th><th>SE</th><th>OSLAB</th><th>DBMSLAB</th><th>FSD-1</th><th>DTI</th><th class="sgpa-cell">SGPA</th>
+        </tr>
+        <tr>
+            <td class="label-cell">Grade</td>
+            <td>D</td><td>A</td><td>C</td><td>C</td><td>D</td><td>S</td><td>A</td><td>S</td><td>S</td><td class="sgpa-cell">7.98</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Credits</td>
+            <td>2.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>1.5</td><td>1.5</td><td>2.0</td><td>2.0</td><td class="sgpa-cell">21/21</td>
+        </tr>
+    </table>
+
+    <div class="semester-header">V Semester</div>
+    <table class="semester-table">
+        <tr>
+            <th class="label-cell"></th>
+            <th>RES</th><th>MOOCS</th><th>DWDM</th><th>CN</th><th>FLAT</th><th>DMLAB</th><th>CNLAB</th><th>FSD-2</th><th>UIDLAB</th><th>CSP</th><th class="sgpa-cell">SGPA</th>
+        </tr>
+        <tr>
+            <td class="label-cell">Grade</td>
+            <td class="grade-f">F</td><td>C</td><td>D</td><td>D</td><td class="grade-f">F</td><td>S</td><td>A</td><td>S</td><td>B</td><td>S</td><td class="sgpa-cell">5.80</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Credits</td>
+            <td>-</td><td>3.0</td><td>3.0</td><td>3.0</td><td>-</td><td>1.5</td><td>1.5</td><td>2.0</td><td>1.0</td><td>2.0</td><td class="sgpa-cell">17/23</td>
+        </tr>
+    </table>
+
+    <div class="footer-summary">
+        CGPA: 7.38 &nbsp;&nbsp; Credits: 98/104 &nbsp;&nbsp; 66.30 %
+    </div>
+    </div>
+        <div class="info-item" onclick="toggleSection('backlogs')">▶ BACKLOGS</div>
+        <div id="backlogs" class="section-content" style="display: none;">
+        <table>
+        <thead>
+            <tr>
+                <th style="width: 30%;">Semester</th>
+                <th style="width: 55%;">Backlogs</th>
+                <th style="width: 15%;"></th>
+            </tr>
+        </thead>   
+        <tbody>
+            <tr>
+                <td>V Semester</td>
+                <td>
+                    <span class="red-star">*</span> RES <br>
+                    <span class="red-star">*</span> FLAT
+                </td>
+                <td class="center">2</td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="3">Total backlogs: 2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="supp-title">SUPPLEMENTARY DETAILS</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="4">V Semester</th>
+            </tr>
+            <tr>
+                <th style="width: 5%;">Sl.No</th>
+                <th style="width: 25%;">Subject</th>
+                <th style="width: 40%;"></th>
+                <th style="width: 30%;" class="center">11/2025</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td>FLAT</td>
+                <td></td>
+                <td class="center" style="color: red;">F</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td>RES</td>
+                <td></td>
+                <td class="center" style="color: red;">F</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Grade</td>
+                <td>D</td><td>D</td><td>A</td><td>D</td><td>S</td><td>C</td><td>A</td><td>A</td><td>A</td><td>A</td><td class="sgpa-cell">7.41</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Credits</td>
+                <td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>0.5</td><td>3.0</td><td>1.5</td><td>1.0</td><td>1.0</td><td>1.5</td><td class="sgpa-cell">20.5/20.5</td>
+            </tr>
+        </table>
+
+        <div class="semester-header">III Semester</div>
+        <table class="semester-table">
+            <tr>
+                <th class="label-cell"></th>
+                <th>UHV</th><th>DMGT</th><th>DLCO</th><th>ADS</th><th>OOPJ</th><th>ADSLAB</th><th>OOPJLAB</th><th>PP</th><th>ES</th><th class="sgpa-cell">SGPA</th>
+            </tr>
+            <tr>
+                <td class="label-cell">Grade</td>
+                <td>E</td><td>A</td><td>E</td><td>B</td><td>B</td><td>A</td><td>A</td><td>A</td><td>CO</td><td class="sgpa-cell">7.50</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Credits</td>
+                <td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>1.5</td><td>1.5</td><td>2.0</td><td>0.0</td><td class="sgpa-cell">20/20</td>
+            </tr>
+        </table>
+
+        <div class="semester-header">IV Semester</div>
+        <table class="semester-table">
+            <tr>
+                <th class="label-cell"></th>
+                <th>MEFA</th><th>PS</th><th>OS</th><th>DBMS</th><th>SE</th><th>OSLAB</th><th>DBMSLAB</th><th>FSD-1</th><th>DTI</th><th class="sgpa-cell">SGPA</th>
+            </tr>
+            <tr>
+                <td class="label-cell">Grade</td>
+                <td>D</td><td>A</td><td>C</td><td>C</td><td>D</td><td>S</td><td>A</td><td>S</td><td>S</td><td class="sgpa-cell">7.98</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Credits</td>
+                <td>2.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>3.0</td><td>1.5</td><td>1.5</td><td>2.0</td><td>2.0</td><td class="sgpa-cell">21/21</td>
+            </tr>
+        </table>
+
+        <div class="semester-header">V Semester</div>
+        <table class="semester-table">
+            <tr>
+                <th class="label-cell"></th>
+                <th>RES</th><th>MOOCS</th><th>DWDM</th><th>CN</th><th>FLAT</th><th>DMLAB</th><th>CNLAB</th><th>FSD-2</th><th>UIDLAB</th><th>CSP</th><th class="sgpa-cell">SGPA</th>
+            </tr>
+            <tr>
+                <td class="label-cell">Grade</td>
+                <td class="grade-f">F</td><td>C</td><td>D</td><td>D</td><td class="grade-f">F</td><td>S</td><td>A</td><td>S</td><td>B</td><td>S</td><td class="sgpa-cell">5.80</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Credits</td>
+                <td>-</td><td>3.0</td><td>3.0</td><td>3.0</td><td>-</td><td>1.5</td><td>1.5</td><td>2.0</td><td>1.0</td><td>2.0</td><td class="sgpa-cell">17/23</td>
+            </tr>
+        </table>
+
+        <div class="footer-summary">
+            CGPA: 7.38 &nbsp;&nbsp; Credits: 98/104 &nbsp;&nbsp; 66.30 %
+        </div>
+        </div>
+            <div class="info-item" onclick="toggleSection('backlogs')">▶ BACKLOGS</div>
+            <div id="backlogs" class="section-content" style="display: none;">
+            <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Semester</th>
+                    <th style="width: 55%;">Backlogs</th>
+                    <th style="width: 15%;"></th>
+                </tr>
+            </thead>   
+            <tbody>
+                <tr>
+                    <td>V Semester</td>
+                    <td>
+                        <span class="red-star">*</span> RES <br>
+                        <span class="red-star">*</span> FLAT
+                    </td>
+                    <td class="center">2</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">Total backlogs: 2</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="supp-title">SUPPLEMENTARY DETAILS</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="4">V Semester</th>
+                </tr>
+                <tr>
+                    <th style="width: 5%;">Sl.No</th>
+                    <th style="width: 25%;">Subject</th>
+                    <th style="width: 40%;"></th>
+                    <th style="width: 30%;" class="center">11/2025</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center">1</td>
+                    <td>FLAT</td>
+                    <td></td>
+                    <td class="center" style="color: red;">F</td>
+                </tr>
+                <tr>
+                    <td class="center">2</td>
+                    <td>RES</td>
+                    <td></td>
+                    <td class="center" style="color: red;">F</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+            <table>
+            <div class="info-item" onclick="toggleSection('counseling')">▶ COUNSELING DETAILS</div>
+            <div class="info-item" onclick="toggleSection('disciplinary')">▶ DISCIPLINARY ACTION</div>
+<div id="academic-register-section" class="section-content" style="display: none;">
+        <div class="profile-title">ACADEMIC REGISTER</div>
+        
+        <div class="section-header">Attendance Register - December 2024</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Subject</th>
+                    <th>08/12</th>
+                    <th>09/12</th>
+                    <th>10/12</th>
+                    <th>11/12</th>
+                    <th>12/12</th>
+                    <th>13/12</th>
+                    <th>14/12</th>
+                    <th>15/12</th>
+                    <th>16/12</th>
+                    <th>17/12</th>
+                    <th>18/12</th>
+                    <th>19/12</th>
+                    <th>20/12</th>
+                    <th>21/12</th>
+                    <th>22/12</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>CD</td>
+                    <td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>CC</td>
+                    <td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>CNS</td>
+                    <td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>ML</td>
+                    <td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>SPM</td>
+                    <td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>LDIC</td>
+                    <td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>CCLAB</td>
+                    <td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>CNSLAB</td>
+                    <td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>SS</td>
+                    <td>A</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>APT</td>
+                    <td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>CRTTECH</td>
+                    <td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>P</td><td>P</td><td>P</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-summary">
+            Total Attendance: 127/218 (58.26%)
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-print">Print</button>
+            <button class="btn btn-export">Export</button>
+        </div>
+    </div>
+</div>
+            <div class="btn-group">
+                <button class="btn btn-print">Print</button>
+                <button class="btn btn-export">Export</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Academic Register Section (Initially Hidden) -->
+    
+
+<script>
+    function toggleSection(sectionId) {
+        var section = document.getElementById(sectionId);
+        if (section.style.display === 'none') {
+            section.style.display = 'block';
+        } else {
+            section.style.display = 'none';
+        }
+    }
+
+    function showProfile() {
+        // Hide academic register section
+        document.getElementById('academic-register-section').style.display = 'none';
+        // Show profile section
+        document.getElementById('profile-section').style.display = 'block';
+    }
+
+    function showAcademicRegister() {
+        // Hide profile section
+        document.getElementById('profile-section').style.display = 'none';
+        // Show academic register section
+        document.getElementById('academic-register-section').style.display = 'block';
+    }
+
+    function logout() {
+        sessionStorage.removeItem('loggedInStudent');
+        window.location.href = 'home.html';
+    }
+
+    // Load student profile data
+    document.addEventListener('DOMContentLoaded', function() {
+        const loggedInStudent = JSON.parse(sessionStorage.getItem('loggedInStudent'));
+        if (!loggedInStudent) {
+            alert('No student logged in. Redirecting to login page.');
+            window.location.href = 'home.html';
+            return;
+        }
+
+        const profile = loggedInStudent.profile;
+
+        // Update header name
+        document.querySelector('.user-bar span').textContent = profile.name;
+
+        // Update biodata - Personal Details table
+        const personalDetailsTable = document.querySelector('#biodata table');
+        const personalRows = personalDetailsTable.querySelectorAll('tr');
+        
+        // Row 1: Admission No, Roll No
+        personalRows[0].cells[1].textContent = profile.admissionNo;
+        personalRows[0].cells[3].textContent = profile.rollNo;
+        
+        // Row 2: Name
+        personalRows[1].cells[1].textContent = profile.name;
+        
+        // Row 3: Course, Semester
+        personalRows[2].cells[1].textContent = profile.course;
+        personalRows[2].cells[3].textContent = profile.semester;
+        
+        // Row 4: Branch, DOB
+        personalRows[3].cells[1].textContent = profile.branch;
+        personalRows[3].cells[3].textContent = profile.dob;
+        
+        // Row 5: Gender, Religion
+        personalRows[4].cells[1].textContent = profile.gender;
+        personalRows[4].cells[3].textContent = profile.religion;
+        
+        // Row 6: Nationality, EAMCET Rank
+        personalRows[5].cells[1].textContent = profile.nationality;
+        personalRows[5].cells[3].textContent = profile.eamcetRank;
+
+        // Update photo
+        document.querySelector('#biodata img[alt="Student Photo"]').src = profile.photo;
+
+        // Update education details
+        const educationTable = document.querySelectorAll('#biodata table')[1];
+        const educationRows = educationTable.querySelectorAll('tr');
+        
+        // SSC row
+        educationRows[1].cells[2].textContent = profile.education.ssc.hallTicket;
+        educationRows[1].cells[3].textContent = profile.education.ssc.yearOfPass;
+        educationRows[1].cells[4].textContent = profile.education.ssc.institute;
+        educationRows[1].cells[5].textContent = profile.education.ssc.maxMarks;
+        educationRows[1].cells[6].textContent = profile.education.ssc.obtained;
+        
+        // Inter row
+        educationRows[2].cells[2].textContent = profile.education.inter.hallTicket;
+        educationRows[2].cells[3].textContent = profile.education.inter.yearOfPass;
+        educationRows[2].cells[4].textContent = profile.education.inter.institute;
+        educationRows[2].cells[5].textContent = profile.education.inter.maxMarks;
+        educationRows[2].cells[6].textContent = profile.education.inter.obtained;
+
+        // Update parents details
+        const parentsTable = document.querySelectorAll('#biodata table')[2];
+        const parentsRows = parentsTable.querySelectorAll('tr');
+        
+        parentsRows[0].cells[1].textContent = profile.parents.fatherName;
+        parentsRows[0].cells[3].textContent = profile.parents.fatherOccupation;
+        parentsRows[1].cells[1].textContent = profile.parents.motherName;
+        parentsRows[1].cells[3].textContent = profile.parents.motherOccupation;
+
+        // Update attendance
+        const attendanceTable = document.querySelector('#performance-present table tbody');
+        attendanceTable.innerHTML = '';
+        let totalHeld = 0;
+        let totalAttend = 0;
+
+        profile.attendance.forEach(subject => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${attendanceTable.children.length + 1}</td>
+                <td>${subject.subject}</td>
+                <td>${subject.held}</td>
+                <td>${subject.attend}</td>
+                <td>${subject.percentage}</td>
+            `;
+            attendanceTable.appendChild(row);
+            totalHeld += subject.held;
+            totalAttend += subject.attend;
+        });
+
+        // Add total row
+        const totalRow = document.createElement('tr');
+        totalRow.className = 'total-row';
+        totalRow.innerHTML = `
+            <td colspan="2">TOTAL</td>
+            <td>${totalHeld}</td>
+            <td>${totalAttend}</td>
+            <td>${((totalAttend / totalHeld) * 100).toFixed(2)}</td>
+        `;
+        attendanceTable.appendChild(totalRow);
+
+        // Update internal marks
+        const internalTable = document.querySelectorAll('#performance-present table')[1].querySelector('tbody');
+        internalTable.rows[0].cells[1].textContent = profile.internalMarks.unit1.CD;
+        internalTable.rows[0].cells[2].textContent = profile.internalMarks.unit1.CC;
+        internalTable.rows[0].cells[3].textContent = profile.internalMarks.unit1.CNS;
+        internalTable.rows[0].cells[4].textContent = profile.internalMarks.unit1.ML;
+        internalTable.rows[0].cells[5].textContent = profile.internalMarks.unit1.SPM;
+        internalTable.rows[0].cells[6].textContent = profile.internalMarks.unit1.LDIC;
+        internalTable.rows[0].cells[7].textContent = profile.internalMarks.unit1.total;
+
+        internalTable.rows[1].cells[1].textContent = profile.internalMarks.unit2.CD;
+        internalTable.rows[1].cells[2].textContent = profile.internalMarks.unit2.CC;
+        internalTable.rows[1].cells[3].textContent = profile.internalMarks.unit2.CNS;
+        internalTable.rows[1].cells[4].textContent = profile.internalMarks.unit2.ML;
+        internalTable.rows[1].cells[5].textContent = profile.internalMarks.unit2.SPM;
+        internalTable.rows[1].cells[6].textContent = profile.internalMarks.unit2.LDIC;
+        internalTable.rows[1].cells[7].textContent = profile.internalMarks.unit2.total;
+
+        internalTable.rows[2].cells[1].textContent = profile.internalMarks.assignment1.CD;
+        internalTable.rows[2].cells[2].textContent = profile.internalMarks.assignment1.CC;
+        internalTable.rows[2].cells[3].textContent = profile.internalMarks.assignment1.CNS;
+        internalTable.rows[2].cells[4].textContent = profile.internalMarks.assignment1.ML;
+        internalTable.rows[2].cells[5].textContent = profile.internalMarks.assignment1.SPM;
+        internalTable.rows[2].cells[6].textContent = profile.internalMarks.assignment1.LDIC;
+        internalTable.rows[2].cells[7].textContent = profile.internalMarks.assignment1.total;
+
+        internalTable.rows[3].cells[1].textContent = profile.internalMarks.total.CD;
+        internalTable.rows[3].cells[2].textContent = profile.internalMarks.total.CC;
+        internalTable.rows[3].cells[3].textContent = profile.internalMarks.total.CNS;
+        internalTable.rows[3].cells[4].textContent = profile.internalMarks.total.ML;
+        internalTable.rows[3].cells[5].textContent = profile.internalMarks.total.SPM;
+        internalTable.rows[3].cells[6].textContent = profile.internalMarks.total.LDIC;
+        internalTable.rows[3].cells[7].textContent = profile.internalMarks.total.total;
+
+        // Update semester results
+        const semesterContainer = document.getElementById('performance-past');
+
+        // Clear existing semester tables
+        const existingTables = semesterContainer.querySelectorAll('.semester-table');
+        existingTables.forEach(table => table.remove());
+
+        // Add semester tables
+        for (let sem = 1; sem <= 5; sem++) {
+            if (profile.semesters[sem]) {
+                const semesterData = profile.semesters[sem];
+                const semesterDiv = document.createElement('div');
+                semesterDiv.className = 'semester-header';
+                semesterDiv.textContent = `${sem} Semester`;
+
+                const table = document.createElement('table');
+                table.className = 'semester-table';
+
+                // Header row
+                let headerRow = '<tr><th class="label-cell"></th>';
+                semesterData.subjects.forEach(subject => {
+                    headerRow += `<th>${subject}</th>`;
+                });
+                headerRow += '<th class="sgpa-cell">SGPA</th></tr>';
+                table.innerHTML = headerRow;
+
+                // Grades row
+                let gradesRow = '<tr><td class="label-cell">Grade</td>';
+                semesterData.grades.forEach(grade => {
+                    gradesRow += `<td>${grade}</td>`;
+                });
+                gradesRow += `<td class="sgpa-cell">${semesterData.sgpa}</td></tr>`;
+                table.innerHTML += gradesRow;
+
+                // Credits row
+                let creditsRow = '<tr><td class="label-cell">Credits</td>';
+                semesterData.credits.forEach(credit => {
+                    creditsRow += `<td>${credit}</td>`;
+                });
+                creditsRow += `<td class="sgpa-cell">${semesterData.totalCredits}</td></tr>`;
+                table.innerHTML += creditsRow;
+
+                semesterContainer.insertBefore(table, semesterContainer.lastElementChild);
+                semesterContainer.insertBefore(semesterDiv, table);
+            }
+        }
+
+        // Update CGPA
+        document.querySelector('.footer-summary').textContent = `CGPA: ${profile.cgpa} \u00A0\u00A0\u00A0 Credits: ${profile.totalCredits} \u00A0\u00A0\u00A0 ${profile.percentage}`;
+
+        // Update backlogs
+        const backlogsTable = document.querySelector('#backlogs table tbody');
+        backlogsTable.innerHTML = '';
+
+        if (profile.backlogs.length > 0) {
+            profile.backlogs.forEach(backlog => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${backlog.semester}</td>
+                    <td>${backlog.subjects.map(sub => '<span class="red-star">*</span> ' + sub).join('<br>')}</td>
+                    <td class="center">${backlog.count}</td>
+                `;
+                backlogsTable.appendChild(row);
+            });
+
+            // Update total
+            const totalRow = document.createElement('tr');
+            totalRow.className = 'total-row';
+            totalRow.innerHTML = `<td colspan="3">Total backlogs: ${profile.backlogs.reduce((sum, b) => sum + b.count, 0)}</td>`;
+            backlogsTable.appendChild(totalRow);
+        } else {
+            const row = document.createElement('tr');
+            row.innerHTML = '<td colspan="3">No backlogs</td>';
+            backlogsTable.appendChild(row);
+        }
+
+        // Update supplementary details
+        const suppTable = document.querySelectorAll('#backlogs table')[1].querySelector('tbody');
+        suppTable.innerHTML = '';
+
+        if (profile.supplementary.length > 0) {
+            profile.supplementary.forEach(supp => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="center">${supp.slNo}</td>
+                    <td>${supp.subject}</td>
+                    <td></td>
+                    <td class="center" style="color: red;">${supp.result}</td>
+                `;
+                suppTable.appendChild(row);
+            });
+        } else {
+            const row = document.createElement('tr');
+            row.innerHTML = '<td colspan="4">No supplementary exams</td>';
+            suppTable.appendChild(row);
+        }
+    });
+</script>
+
+</body>
+</html>
